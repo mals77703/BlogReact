@@ -1,0 +1,32 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: default-deny, namespace: blogapp}
+spec: {podSelector: {}, policyTypes: [Ingress]}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: mysql-from-backend, namespace: blogapp}
+spec:
+  podSelector: {matchLabels: {app: mysql}}
+  ingress:
+    - from: [{podSelector: {matchLabels: {app: backend}}}]
+      ports: [{port: 3306}]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: backend-allow, namespace: blogapp}
+spec:
+  podSelector: {matchLabels: {app: backend}}
+  ingress:
+    - from:
+        - {podSelector: {matchLabels: {app: frontend}}}
+        - {namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: monitoring}}}
+      ports: [{port: 5000}]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: frontend-allow, namespace: blogapp}
+spec:
+  podSelector: {matchLabels: {app: frontend}}
+  ingress:
+    - ports: [{port: 8080}]
