@@ -16,7 +16,7 @@ addons:
       ebsCSIController: true
 managedNodeGroups:
   - name: blog-nodes
-    instanceType: t3.medium
+    instanceType: m7i-flex.large
     desiredCapacity: 2
     minSize: 2
     maxSize: 3
