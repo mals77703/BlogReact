@@ -1,0 +1,27 @@
+services:
+  mysql-service:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MYSQL_DATABASE: blogdb
+      MYSQL_USER: bloguser
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - dbdata:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1"]
+      interval: 10s
+      retries: 15
+  backend-service:
+    build: ./backend
+    env_file: ./backend/.env
+    depends_on:
+      mysql-service:
+        condition: service_healthy
+  frontend:
+    build: ./frontend
+    ports: ["3000:8080"]
+    depends_on: [backend-service]
+volumes:
+  dbdata:

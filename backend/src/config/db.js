@@ -7,6 +7,7 @@ const pool = mysql.createPool({
   password: process.env.DB_PASSWORD,
   database: process.env.DB_NAME || 'blogdb',
   waitForConnections: true,
+  ssl: process.env.DB_SSL === 'true' ? { rejectUnauthorized: false } : undefined,
   connectionLimit: 10,
   queueLimit: 0,
   namedPlaceholders: true,
