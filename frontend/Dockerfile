@@ -7,7 +7,7 @@ ARG VITE_API_URL=/api
 ENV VITE_API_URL=$VITE_API_URL
 RUN npm run build
 
-FROM nginxinc/nginx-unprivileged:stable-alpine
+FROM nginxinc/nginx-unprivileged:1.30.7-alpine
 USER root
 RUN apk upgrade --no-cache
 USER 101
