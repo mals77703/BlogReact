@@ -58,7 +58,7 @@ blog-app-eks/
 docker compose up --build
 # frontend  → http://localhost:3000
 # backend   → http://localhost:5000/healthz
-# mysql     → localhost:3306 (bloguser / changeme)
+# mysql     → localhost:3306 (bloguser / password from your .env)
 ```
 
 The seed data ships four demo posts; register a new account to write your own entries.
